@@ -29,7 +29,7 @@ class NetworkNode(models.Model):
     name = models.CharField(verbose_name='Название')
     contact = models.OneToOneField(Contact, on_delete=models.CASCADE, verbose_name='Контакты')
     product = models.ManyToManyField(Product, verbose_name='Продукт')
-    supplier = models.ForeignKey('self', on_delete=models.SET_NULL, verbose_name='Поставщик')
+    supplier = models.ForeignKey('self', null=True, on_delete=models.SET_NULL, verbose_name='Поставщик')
     debt = models.DecimalField(max_digits=10, decimal_places=2, verbose_name='Задолженность перед поставщиком')
     created_at = models.DateTimeField(auto_now_add=True, verbose_name='Время создания')
 
