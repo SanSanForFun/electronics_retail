@@ -45,6 +45,7 @@ class NetworkNodeAdmin(admin.ModelAdmin):
         if products:
             return ", ".join([p.name for p in products])
         return format_html('<span style="color: #999;">—</span>')
+
     get_products.short_description = 'Продукты'
     get_products.admin_order_field = 'product'
 

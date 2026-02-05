@@ -1,4 +1,5 @@
 from rest_framework import viewsets, permissions
+from users.permissions import IsActiveUser
 from rest_framework.decorators import action
 from rest_framework.response import Response
 
@@ -9,7 +10,7 @@ from retail.serializers import NetworkNodeSerializer
 class NetworkNodeViewSet(viewsets.ModelViewSet):
     queryset = NetworkNode.objects.select_related('contact', 'supplier').prefetch_related('product')
     serializer_class = NetworkNodeSerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, IsActiveUser]
 
     def get_queryset(self):
         queryset = NetworkNode.objects.select_related('contact', 'supplier').prefetch_related('product').all()
